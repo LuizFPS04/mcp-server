@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: API de Exemplo do QA Forge
+  version: 1.0.0
+  description: API de teste simples para verificar se o QA Forge MCP gera mocks e testes corretamente.
+paths:
+  /usuarios:
+    post:
+      summary: Criar novo usuário
+      tags:
+        - Usuários
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioInput'
+      responses:
+        '201':
+          description: Usuário criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Usuario'
+        '400':
+          description: Dados inválidos
+components:
+  schemas:
+    UsuarioInput:
+      type: object
+      required:
+        - nome
+        - email
+      properties:
+        nome:
+          type: string
+          example: João Silva
+        email:
+          type: string
+          format: email
+        telefone:
+          type: string
+        data_nascimento:
+          type: string
+          format: date
+    Usuario:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        nome:
+          type: string
+        email:
+          type: string
+        telefone:
+          type: string
+        data_nascimento:
+          type: string
+          data_criacao:
+            type: string
+            format: date-time
